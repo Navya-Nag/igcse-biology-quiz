@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>IGCSE Biology Quiz - Chapters 1–8</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.quiz-container {
+    background: white;
+    width: 700px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+h2 { margin-bottom: 15px; }
+.option {
+    display: block;
+    margin: 8px 0;
+}
+button {
+    margin-top: 15px;
+    padding: 8px 15px;
+    border: none;
+    background: #2e86de;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover { background: #1b4f72; }
+#result { font-weight: bold; font-size: 18px; }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+<h2 id="question"></h2>
+<div id="options"></div>
+<button onclick="prevQuestion()">Previous</button>
+<button onclick="nextQuestion()">Next</button>
+<p id="result"></p>
+</div>
+
+<script>
+const quiz = [
+{q:"1. Which process is NOT part of MRS GREN?",o:["Excretion","Growth","Photosynthesis","Respiration"],a:2},
+{q:"2. Organelle for aerobic respiration?",o:["Ribosome","Mitochondrion","Chloroplast","Vacuole"],a:1},
+{q:"3. Movement of water across membrane?",o:["Diffusion","Osmosis","Active transport","Transpiration"],a:1},
+{q:"4. Plant cell becomes turgid in:",o:["Salt solution","Pure water","Sugar solution","Hot water"],a:1},
+{q:"5. Building blocks of proteins?",o:["Fatty acids","Amino acids","Glucose","Glycerol"],a:1},
+{q:"6. Enzymes are:",o:["Lipids","Carbohydrates","Proteins","Vitamins"],a:2},
+{q:"7. High temperature causes enzymes to:",o:["Denature","Speed forever","Multiply","Freeze"],a:0},
+{q:"8. Photosynthesis needs:",o:["CO2 + water + light","Oxygen + glucose","Water + oxygen","CO2 + oxygen"],a:0},
+{q:"9. Chlorophyll is found in:",o:["Mitochondria","Ribosomes","Chloroplasts","Nucleus"],a:2},
+{q:"10. Iodine tests for:",o:["Protein","Starch","Sugar","Fat"],a:1},
+{q:"11. Benedict’s tests for:",o:["Reducing sugar","Protein","Fat","Starch"],a:0},
+{q:"12. Biuret tests for:",o:["Fat","Starch","Protein","Sugar"],a:2},
+{q:"13. Nitrate ions needed for:",o:["Glucose","Amino acids","Chlorophyll","Water"],a:1},
+{q:"14. Magnesium deficiency causes:",o:["Yellow leaves","Short roots","Purple leaves","No fruit"],a:0},
+{q:"15. Main site of digestion:",o:["Mouth","Stomach","Small intestine","Large intestine"],a:2},
+{q:"16. Bile function:",o:["Protein digestion","Emulsify fats","Make enzymes","Absorb glucose"],a:1},
+{q:"17. Villi increase:",o:["Acid","Surface area","Movement","Hormones"],a:1},
+{q:"18. Xylem transports:",o:["Sugar","Water","Amino acids","Oxygen"],a:1},
+{q:"19. Phloem transports:",o:["Water","Minerals","Sucrose","Oxygen"],a:2},
+{q:"20. Transpiration occurs through:",o:["Cuticle","Stomata","Xylem","Roots"],a:1},
+{q:"21. Active transport requires:",o:["Energy","Light","Water","Oxygen"],a:0},
+{q:"22. Diffusion moves particles:",o:["Low to high","High to low","Only in cells","With energy"],a:1},
+{q:"23. Cell membrane is:",o:["Fully permeable","Partially permeable","Rigid","Dead"],a:1},
+{q:"24. Palisade cells contain many:",o:["Mitochondria","Chloroplasts","Ribosomes","Vacuoles"],a:1},
+{q:"25. Large intestine absorbs:",o:["Glucose","Water","Protein","Fat"],a:1},
+{q:"26. Optimum pH means:",o:["Fastest enzyme rate","Highest temp","Lowest rate","Denatured enzyme"],a:0},
+{q:"27. Lipids are made of:",o:["Amino acids","Fatty acids + glycerol","Glucose","Proteins"],a:1},
+{q:"28. Osmosis needs:",o:["ATP","Partially permeable membrane","Light","Chlorophyll"],a:1},
+{q:"29. Translocation occurs in:",o:["Xylem","Phloem","Stomata","Roots"],a:1},
+{q:"30. Guard cells control:",o:["Photosynthesis","Respiration","Stomata opening","Growth"],a:2},
+{q:"31. Carbon dioxide enters leaf by:",o:["Roots","Cuticle","Stomata","Xylem"],a:2},
+{q:"32. Aerobic respiration uses:",o:["Oxygen","CO2","Nitrogen","Hydrogen"],a:0},
+{q:"33. Substrate concentration increases rate until:",o:["Denaturation","All enzymes occupied","Cold","pH drops"],a:1},
+{q:"34. Excess heat causes:",o:["Denaturation","Activation","More products","Nothing"],a:0},
+{q:"35. Test for lipids:",o:["Iodine","Biuret","Ethanol emulsion","Benedict’s"],a:2},
+{q:"36. Epidermis function:",o:["Transport","Protection","Photosynthesis","Digestion"],a:1},
+{q:"37. Xylem tissue is:",o:["Living","Dead","Muscle","Nerve"],a:1},
+{q:"38. Balanced diet must include:",o:["Only carbs","Only protein","All nutrients","Only fats"],a:2},
+{q:"39. Small intestine adaptation:",o:["Thick walls","Few vessels","Many villi","No enzymes"],a:2},
+{q:"40. Energy for active transport from:",o:["Photosynthesis","Respiration","Digestion","Diffusion"],a:1}
+];
+
+let current = 0;
+let score = 0;
+let answers = Array(quiz.length).fill(null);
+
+function loadQuestion() {
+document.getElementById("result").innerText="";
+let q = quiz[current];
+document.getElementById("question").innerText = q.q;
+let optionsHTML="";
+q.o.forEach((option,index)=>{
+optionsHTML += `<label class="option">
+<input type="radio" name="option" value="${index}" ${answers[current]==index?"checked":""}> ${option}
+</label>`;
+});
+document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function nextQuestion() {
+let selected = document.querySelector('input[name="option"]:checked');
+if(!selected){ alert("Please select an answer!"); return; }
+answers[current] = parseInt(selected.value);
+if(current < quiz.length-1){ current++; loadQuestion(); }
+else showResult();
+}
+
+function prevQuestion() {
+if(current>0){ current--; loadQuestion(); }
+}
+
+function showResult(){
+score=0;
+answers.forEach((ans,i)=>{ if(ans===quiz[i].a) score++; });
+document.querySelector(".quiz-container").innerHTML =
+`<h2>Your Score: ${score} / ${quiz.length}</h2>`;
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
